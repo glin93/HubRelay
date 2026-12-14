@@ -1,0 +1,54 @@
+name: Linux packages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '*.py'
+      - 'scripts/linux_bundle.py'
+      - 'requirements.txt'
+      - 'pyproject.toml'
+      - 'build.sh'
+      - 'hubrelay_web/**'
+      - '.github/workflows/linux.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            arch: x86_64
+          - os: ubuntu-22.04-arm
+            arch: aarch64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated build environment
+        run: |
+          python -m venv "$RUNNER_TEMP/hr-build"
+          echo "$RUNNER_TEMP/hr-build/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/hr-build/bin/python" -m pip install -r requirements.txt pyinstaller==6.22.3
+      - name: Run all tests including local transports
+        run: HUBRELAY_TEST_NETWORK=1 python -m unittest -v
+      - name: Build portable and headless programs
+        run: |
+          ./build.sh directory
+          ./build.sh core
+      - name: Package, extract and test the archives without the build environment
+        run: python scripts/linux_bundle.py --arch ${{ matrix.arch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: dist/*/*-linux-${{ matrix.arch }}.tar.gz
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
