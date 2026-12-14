@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="556" viewBox="0 0 1280 556" role="img" aria-labelledby="title desc">
+<title id="title">HubRelay • 多源下载，逐文件验真。</title>
+<desc id="desc">HubRelay 从官方仓库获取摘要，组合镜像和节点提供的文件分块，核对完整文件的 SHA-256。</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2=".32"><stop stop-color="#091c21"/><stop offset=".68" stop-color="#0b2829"/><stop offset="1" stop-color="#092023"/></linearGradient>
+<radialGradient id="aura"><stop stop-color="#53d4a1" stop-opacity=".21"/><stop offset="1" stop-color="#3cd994" stop-opacity="0"/></radialGradient>
+<linearGradient id="box" x2="1" y2="1"><stop stop-color="#1e4645"/><stop offset="1" stop-color="#0e292c"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#50dcb8"/><stop offset="1" stop-color="#cbfc85"/></linearGradient>
+<pattern id="dots" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#a4ebdf" opacity=".16"/></pattern>
+<pattern id="grid" width="68" height="34" patternUnits="userSpaceOnUse"><path d="M0 17 34 0 68 17 34 34Z" stroke="#8bfabe" fill="none" opacity=".095"/></pattern>
+<clipPath id="panel"><rect width="1280" height="556" rx="28"/></clipPath>
+<style>text{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'PingFang SC','Microsoft YaHei',sans-serif;fill:#f2faf6}.mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:1.6px;fill:#a4c9c0;font-size:16px}.label{font-size:21px;font-weight:600}.sub{fill:#adcbc9;font-size:17px}</style>
+</defs>
+<g clip-path="url(#panel)">
+<rect width="1280" height="556" fill="url(#bg)"/><rect width="1280" height="556" fill="url(#dots)"/>
+<ellipse cx="712" cy="323" rx="450" ry="309" fill="url(#aura)"/>
+<path d="M415 360 720 213 1014 362 720 524Z" fill="url(#grid)"/>
+<g transform="translate(53 42)"><rect width="62" height="62" rx="17" fill="#c6f68c"/>
+<path d="M17 15v32m28-32v32M17 38l28-14" fill="none" stroke="#0d2c27" stroke-width="6"/><g fill="#0d2c27"><circle cx="17" cy="38" r="7.5"/><circle cx="45" cy="24" r="7.5"/></g></g>
+<text x="133" y="90" font-size="53" font-weight="750" letter-spacing="-2.3">HubRelay</text>
+<text x="1222" y="84" text-anchor="end" font-size="32" fill-opacity=".97" font-weight="530" letter-spacing="-.7">多源下载，逐文件验真。</text>
+<path d="M54 133H1226" stroke="#325451"/>
+<path d="M393 181H1049Q1093 181 1093 225V246" stroke="#c6f68c" stroke-dasharray="5 6" stroke-width="2" fill="none" opacity=".85"/>
+<rect x="556" y="162" width="286" height="36" rx="18" fill="#162f2a" stroke="#4c6d50"/>
+<text x="699" y="187" font-size="17" text-anchor="middle" style="fill:#ccf999">官方 SHA-256 摘要</text>
+<path d="m1087 239 6 9 6-9" stroke="#c6f68c" stroke-width="2.3" fill="none"/>
+<path d="M390 211 H463 C530 211 522 276 597 276 H630" fill="none" stroke="#c6f68c" opacity=".16" stroke-width="9"/><path d="M390 211 H463 C530 211 522 276 597 276 H630" fill="none" stroke="#c6f68c" stroke-width="2.3"/><rect x="444" y="205" width="12" height="12" rx="3" fill="#c6f68c"/><rect x="557" y="264" width="12" height="12" rx="3" fill="#c6f68c"/><g transform="translate(52 159)"><rect width="355" height="90" rx="16" stroke="#395755" fill="url(#box)"/><circle cx="355" cy="52" r="5" fill="#c6f68c"/><g transform="translate(18 23)" fill="none" stroke="#c6f68c" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 12 22 4 38 12V32L22 40 6 32ZM6 12 22 21 38 12M22 21V40M14 8 30 17"/></g><text x="76" y="39" font-size="19" font-weight="600">Hugging Face  /  ModelScope</text><text x="76" y="65" class="sub">官方 SDK</text></g><path d="M390 318 H635" fill="none" stroke="#66e3cf" opacity=".16" stroke-width="9"/><path d="M390 318 H635" fill="none" stroke="#66e3cf" stroke-width="2.3"/><rect x="481" y="312" width="12" height="12" rx="3" fill="#66e3cf"/><rect x="538" y="312" width="12" height="12" rx="3" fill="#66e3cf"/><g transform="translate(52 273)"><rect width="355" height="90" rx="16" stroke="#395755" fill="url(#box)"/><circle cx="355" cy="45" r="5" fill="#66e3cf"/><g transform="translate(18 23)" fill="none" stroke="#66e3cf" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="6" width="36" height="14" rx="4"/><rect x="4" y="25" width="36" height="14" rx="4"/><path d="M10 13h3m-3 19h3M29 13h5m-5 19h5"/></g><text x="76" y="39" font-size="22" font-weight="600">HTTPS 镜像站</text><text x="76" y="65" class="sub">并行分块</text></g><path d="M390 432 H468 C522 432 527 366 604 366 H645" fill="none" stroke="#a4afff" opacity=".16" stroke-width="9"/><path d="M390 432 H468 C522 432 527 366 604 366 H645" fill="none" stroke="#a4afff" stroke-width="2.3"/><rect x="425" y="426" width="12" height="12" rx="3" fill="#a4afff"/><rect x="559" y="366" width="12" height="12" rx="3" fill="#a4afff"/><g transform="translate(52 387)"><rect width="355" height="90" rx="16" stroke="#395755" fill="url(#box)"/><circle cx="355" cy="45" r="5" fill="#a4afff"/><g transform="translate(18 23)" fill="none" stroke="#a4afff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 28 19 13M25 13 34 28M15 33H29"/><circle cx="22" cy="8" r="6"/><circle cx="9" cy="33" r="6"/><circle cx="35" cy="33" r="6"/></g><text x="76" y="39" font-size="22" font-weight="600">个人节点与常驻站</text><text x="76" y="65" class="sub">QUIC  /  TLS</text></g><path d="M805 318H967" stroke="#b1f1a2" stroke-width="3"/><path d="m952 311 10 7-10 7" stroke="#c6f68c" stroke-width="3" fill="none"/><circle cx="900" cy="318" r="5" fill="#ccf988"/><g transform="translate(711 366)"><path d="M-134 0 0 66 134 0V17L0 83-134 17Z" fill="#4d62a9" stroke="#9ba6ff" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M-134 0 0 66V83L-134 17Z" fill="#092623" opacity=".32"/>
+<path d="M-134 0 0-66 134 0 0 66Z" fill="#9ba6ff" stroke="#9ba6ff" stroke-width="2" stroke-linejoin="round"/>
+<g stroke="#0c3f37" stroke-width="2" opacity=".6" fill="none"><path d="M-89-22 45 44M-45-44 89 22M-89 22 45-44M-45 44 89-22"/></g>
+<g fill="#9ba6ff"><circle cx="-115" cy="18" r="2.7"/><circle cx="-105" cy="23" r="2.7"/></g></g><g transform="translate(711 321)"><path d="M-134 0 0 66 134 0V17L0 83-134 17Z" fill="#177969" stroke="#60e3c8" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M-134 0 0 66V83L-134 17Z" fill="#092623" opacity=".32"/>
+<path d="M-134 0 0-66 134 0 0 66Z" fill="#60e3c8" stroke="#60e3c8" stroke-width="2" stroke-linejoin="round"/>
+<g stroke="#0c3f37" stroke-width="2" opacity=".6" fill="none"><path d="M-89-22 45 44M-45-44 89 22M-89 22 45-44M-45 44 89-22"/></g>
+<g fill="#60e3c8"><circle cx="-115" cy="18" r="2.7"/><circle cx="-105" cy="23" r="2.7"/></g></g><g transform="translate(711 276)"><path d="M-134 0 0 66 134 0V17L0 83-134 17Z" fill="#4e9155" stroke="#c4f98a" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M-134 0 0 66V83L-134 17Z" fill="#092623" opacity=".32"/>
+<path d="M-134 0 0-66 134 0 0 66Z" fill="#c4f98a" stroke="#c4f98a" stroke-width="2" stroke-linejoin="round"/>
+<g stroke="#0c3f37" stroke-width="2" opacity=".6" fill="none"><path d="M-89-22 45 44M-45-44 89 22M-89 22 45-44M-45 44 89-22"/></g>
+<g fill="#c4f98a"><circle cx="-115" cy="18" r="2.7"/><circle cx="-105" cy="23" r="2.7"/></g></g><g transform="translate(967 252)"><rect width="252" height="169" rx="20" stroke="#7b9e76" fill="#163834"/>
+<g transform="translate(101 19)"><path d="M25 0 50 10V28Q50 46 25 57Q0 46 0 28V10Z" fill="#c6f68c"/><path d="m13 27 8 8 16-18" fill="none" stroke="#133b2c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="126" y="110" font-size="24" font-weight="650" text-anchor="middle">文件已对齐</text>
+<text x="126" y="139" class="sub" text-anchor="middle">完整 SHA-256 一致</text></g>
+<text x="711" y="490" text-anchor="middle" font-size="22" font-weight="600">HubRelay Core</text>
+<text x="711" y="518" text-anchor="middle" class="sub">4 MiB 分块  ·  断点续传</text>
+</g></svg>

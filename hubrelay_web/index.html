@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>HubRelay · 下载工作台</title><link rel="stylesheet" href="/app.css"></head>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163e32"/><path d="M10 10v16m16-16v16M10 21l16-7" stroke="#ccfa83" stroke-width="3"/><circle cx="26" cy="13" r="4" fill="#f7ffe8"/><circle cx="10" cy="22" r="4" fill="#f7ffe8"/></svg>HubRelay</div><nav><button data-page="desk" class="active">传输</button><button data-page="network">节点与镜像</button><button data-page="accounts">账号</button></nav><span id="status">连接核心中</span></div></header>
+<main><div id="notice" role="alert" hidden></div>
+<section id="desk">
+<div class="top"><div><small>WORKSPACE &nbsp; / &nbsp; 01</small><h1>下载工作台</h1></div><button class="ghost" id="demo">填入小文件示例 ↗</button></div>
+<div class="grid">
+<form class="card" id="task">
+<div class="row"><h2>新建任务</h2><select id="action" aria-label="任务类型"><option value="pull">混合下载</option><option value="inspect">查看摘要</option><option value="check">校验已有文件</option><option value="download">官方下载</option><option value="import">导入缓存</option><option value="share">分享缓存</option></select></div>
+<label>仓库 ID</label><div class="repo"><select id="kind" aria-label="仓库类型"><option value="model">模型</option><option value="dataset">数据集</option></select><input id="repo" required placeholder="Qwen/Qwen4-35B-A3B" aria-label="仓库 ID"></div>
+<div class="pair"><label>文件选择<input id="file" placeholder="*.safetensors"></label><label id="modelabel">下载方式<select id="mode"><option value="auto">自动 · 节点、镜像、官方</option><option value="mirrors">仅镜像 · HF 摘要</option><option value="live">仅节点 · 双源摘要</option><option value="peers">仅节点 · 见证签名</option></select></label></div>
+<label id="folderlabel"><span id="foldertext">保存目录</span><input id="folder"></label>
+<details><summary>连接与传输设置</summary>
+<div class="pair"><label>官方源<select id="origin"><option value="hf">Hugging Face</option><option value="ms">ModelScope</option></select></label><label>并行文件数<input id="jobs" type="number" min="1" max="12" value="3"></label></div>
+<div class="checks"><label><input id="lan" type="checkbox">局域网发现</label><label><input id="wan" type="checkbox">公网发现与中继</label></div>
+<label id="seedlabel" hidden>路由节点 ID，多个用空格隔开<input id="seed" placeholder="可选，64 位十六进制公钥"></label>
+<label id="bindlabel" hidden>分享监听地址<input id="bind" value="127.0.0.1:7443"></label>
+<p>开启公网会向 iroh 网络公布节点地址。分享时，能连到的节点可以读取所选文件。</p>
+</details>
+<div class="bottom"><p id="hint"></p><button type="submit" class="green" id="submit">开始下载 ↓</button></div>
+</form>
+<aside>
+<div class="card route"><small>TRANSFER ROUTES</small><h2>来源与验真</h2>
+<svg viewBox="0 0 300 102" class="routes" fill="none" aria-hidden="true">
+<g stroke="#98c69c" stroke-width="1.2"><path d="M47 18H82C125 18 118 51 153 51H242M47 51H212M47 84H82C125 84 118 51 153 51"/></g>
+<g fill="#cbfa84"><circle cx="46" cy="18" r="5"/><circle cx="46" cy="51" r="5"/><circle cx="46" cy="84" r="5"/><circle cx="148" cy="51" r="5"/></g><rect x="220" y="28" width="46" height="46" rx="14" fill="#c5f58a"/><path d="M234 51l7 7 12-15" stroke="#184435" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="stat"><span>已配置镜像</span><b id="mirrorN">—</b></div><div class="stat"><span>已固定节点</span><b id="peerN">—</b></div><div class="stat"><span>本次校验依据</span><b id="basis">官方双源</b></div></div></aside></div>
+<div class="top sub"><h2>本次任务 <i id="count">0</i></h2><span class="muted" id="refresh"></span></div>
+<div class="card" id="queue"><div class="empty">暂无任务</div></div></section>
+<section id="network" hidden><div class="top"><div><small>NETWORK &nbsp; / &nbsp; 02</small><h1>节点与镜像</h1></div></div>
+<div class="card"><div class="row"><h2>HF 兼容镜像</h2><button id="lookup">查询路由入口</button></div><p>多个站点并发获取同一文件的不同分块。只接受 HTTPS 地址，不转发账号凭据。</p>
+<form class="line" id="addMirror"><input type="url" required id="mirror" aria-label="镜像地址" placeholder="https://mirror.example.org"><button class="green">添加镜像</button></form><div id="mirrors"></div><div id="routers"></div></div>
+<div class="card"><div class="row"><h2>已固定节点</h2><button id="find">发现局域网节点</button></div><p>请通过独立渠道核实节点公钥，再将它作为可信见证人。</p><form class="line" id="addPeer"><input required id="peer" aria-label="节点地址" placeholder="iroh://公钥@IP:端口 或 wan://公钥"><button class="green">固定节点</button></form><div id="peers"></div><div id="found"></div></div></section>
+<section id="accounts" hidden><div class="top"><div><small>ACCOUNTS &nbsp; / &nbsp; 03</small><h1>官方账号</h1></div></div><div class="card"><h2>保存个人访问令牌</h2><p>建议只使用只读令牌。SDK 本地存储使用私有目录，macOS 可选择系统钥匙串。</p>
+<form id="login"><label>官方平台<select id="platform"><option value="hf">Hugging Face</option><option value="ms">ModelScope</option></select></label>
+<label>访问令牌<input id="token" autocomplete="off" required type="password" placeholder="粘贴只读 Token"></label>
+<div class="row"><label id="vaultlabel"><input id="vault" type="checkbox">存入 macOS 钥匙串</label><button class="green">验证并保存</button></div></form><div id="users"></div></div></section>
+</main><dialog><div class="row"><h2>任务详情</h2><button id="close">关闭</button></div><pre></pre></dialog><script src="/app.js"></script></body></html>

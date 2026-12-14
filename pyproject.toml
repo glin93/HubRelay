@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hubrelay"
+version = "0.2.0"
+description = "Verify and distribute model weights and datasets across official Hubs and peers"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dynamic = ["dependencies"]
+readme = "README.md"
+
+[project.urls]
+Repository = "https://github.com/glin93/HubRelay"
+Issues = "https://github.com/glin93/HubRelay/issues"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
+
+[project.scripts]
+hubrelay = "launch:entry"
+hubrelay-core = "launch:entry"
+
+[tool.setuptools]
+packages = ["hubrelay_web"]
+py-modules = ["relay_station","relay_mirrors","relay_wan","relay_core","relay_release","hubrelay","launch","relay_ui","relay_tls","relay_net","relay_discovery","witness"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+hubrelay_web = ["*.html","*.css","*.js"]

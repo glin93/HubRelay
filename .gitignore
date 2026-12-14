@@ -1,0 +1,26 @@
+__pycache__/
+.venv/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+*.pem
+*.key
+
+# Local credentials, test environments and download state
+.env
+.env.*
+.DS_Store
+*.parts
+*.part
+*.lock
+*.sig
+*.ots
+node.key
+stored_tokens
+token
+cookies
+.hubrelay/
+.pytest_cache/
+.hubrelay
+*.ots.bak

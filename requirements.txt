@@ -1,0 +1,8 @@
+huggingface-hub==2.7.0
+modelscope-hub==0.7.3
+cryptography>=45,<52
+iroh==1.2.0
+filelock>=3.16
+zeroconf==0.154.1
+keyring==25.7.0; sys_platform=="darwin"
+certifi>=2024.7.4

@@ -1,0 +1,39 @@
+{
+  "repo": "Qwen/DeepPlanning",
+  "kind": "dataset",
+  "hf_commit": "213876cce679f993a476d01042e13d111c0e3648",
+  "ms_revision": "master",
+  "excluded": {
+    ".gitattributes": "size differs",
+    "README.md": "missing SHA-256"
+  },
+  "bytes": 104169112,
+  "files": [
+    {
+      "path": "database_en.zip",
+      "size": 51063208,
+      "sha256": "030c4914166d067632d92b2bba7b4dc6b065c33e3c98dbd33cd0c617f12a141d"
+    },
+    {
+      "path": "database_level1.tar.gz",
+      "size": 882139,
+      "sha256": "632a3b5d0db1fa0717474b9361b2d7102aeb7e1f00c32cb842f012ff7adf8000"
+    },
+    {
+      "path": "database_level2.tar.gz",
+      "size": 853493,
+      "sha256": "58b65bff1f5e9eefb580b02202ef1394a87f8d82466a7aff5e1329a812e16d55"
+    },
+    {
+      "path": "database_level3.tar.gz",
+      "size": 350668,
+      "sha256": "eff61a838f55fad677499adc77405b480d08de87b97b409737b67e0abce610e7"
+    },
+    {
+      "path": "database_zh.zip",
+      "size": 51019604,
+      "sha256": "31ceecd0ae14a55ba2a4369d827a0e121e579382ae9928b2c4ee5e4b05b9e29b"
+    }
+  ],
+  "alignment": "metadata_only"
+}

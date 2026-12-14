@@ -1,0 +1,2 @@
+include LICENSE NOTICE README.md README.zh-CN.md requirements.txt
+recursive-include docs *.md *.png *.svg

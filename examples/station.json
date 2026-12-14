@@ -1,0 +1,4 @@
+[
+  {"repo":"Qwen/Qwen3-0.6B","kind":"model","directory":"/srv/mirror/Qwen/Qwen3-0.6B","file":"tokenizer.json"},
+  {"repo":"Qwen/DeepPlanning","kind":"dataset","directory":"/srv/mirror/datasets/Qwen/DeepPlanning","file":"database_level3.tar.gz"}
+]
