@@ -1,8 +1,8 @@
 # HubRelay 0.2.0
 
-用仓库名下载模型和数据集，分别显示文件来源和校验依据。macOS Apple Silicon 便携版已内置 Python、Hugging Face Hub、ModelScope Hub、iroh 和 mDNS。解压后保留 `_internal` 目录，在终端进入含可执行文件的目录运行 `./hubrelay`。
+用仓库名下载模型和数据集，分别显示文件来源和校验依据。[Linux x86_64 / ARM64](LINUX.md) 和 macOS Apple Silicon 便携版已内置 Python、Hugging Face Hub、ModelScope Hub、iroh 和 mDNS。解压后保留 `_internal` 目录，在终端进入含可执行文件的目录运行 `./hubrelay`。
 
-本次预览版没有 Apple Developer ID 签名或公证。启动前从独立可信渠道核对 ZIP 的 SHA-256，解压至新目录。不要在未核实来源的客户端中输入凭据。校验说明见 [发布验真](../RELEASE.md)。
+macOS 预览版没有 Apple Developer ID 签名或公证。启动前从独立可信渠道核对 ZIP 的 SHA-256，解压至新目录。不要在未核实来源的客户端中输入凭据。校验说明见 [发布验真](../RELEASE.md)。
 
 ## 首次启动
 
@@ -93,7 +93,7 @@ B 在同一局域网运行以下命令。网络需允许 mDNS 组播。如有多
 
 ## 源码运行和测试
 
-推荐 Python 3.12。macOS ARM64、Linux x86_64 / ARM64 需匹配 iroh 支持的平台。此次只在 Apple Silicon Mac 上验证。
+推荐 Python 3.12。macOS ARM64、Linux x86_64 / ARM64 需匹配 iroh 支持的平台。已验证 Apple Silicon Mac 以及两种架构的 Ubuntu 22.04 原生构建。
 
 ```sh
 python3.12 -m venv .venv

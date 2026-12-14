@@ -21,6 +21,24 @@ Already run a mirror? **The files on your disks can seed the network.** A single
 
 ## Try it in a minute
 
+| Linux CPU | Portable | Headless |
+|---|---|---|
+| x86_64 · Intel / AMD | [CLI + web UI](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-0.2.0-linux-x86_64.tar.gz) | [Core](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-Core-0.2.0-linux-x86_64.tar.gz) |
+| aarch64 · ARM64 | [CLI + web UI](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-0.2.0-linux-aarch64.tar.gz) | [Core](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-Core-0.2.0-linux-aarch64.tar.gz) |
+
+**Linux** · Both builds include Python and the official SDKs. Tested on native Ubuntu 22.04 with glibc 2.35. Run this in a new directory on a supported machine.
+
+```sh
+arch=$(uname -m)
+base=https://github.com/glin93/HubRelay/releases/download/v0.2.0
+pkg=HubRelay-0.2.0-linux-$arch
+curl -fLO "$base/$pkg.tar.gz" && curl -fLO "$base/SHA256SUMS-linux" &&
+  grep -F "  $pkg.tar.gz" SHA256SUMS-linux | sha256sum -c - &&
+  tar -xzf "$pkg.tar.gz" && "./$pkg/hubrelay" --version
+```
+
+Run `"./$pkg/hubrelay" ui --open` on a desktop. For a server, extract the Core archive and run `./hubrelay-core core --events` inside its folder. See [Linux setup and SSH access](docs/LINUX.md).
+
 **Apple Silicon Mac** — Get the [portable preview](https://github.com/glin93/HubRelay/releases/tag/v0.2.0). Python, the official Hugging Face and ModelScope SDKs, and the local web UI are bundled. Verify the archive against the release checksums before launching. This preview is ad hoc signed and has no Apple notarization.
 
 **From source** — Use Python 3.12 on a supported macOS or Linux host.

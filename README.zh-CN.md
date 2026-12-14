@@ -21,6 +21,24 @@ hubrelay pull Qwen/Qwen3-0.6B --file tokenizer.json --lan
 
 ## 一分钟试用
 
+| Linux 架构 | 便携版 | 服务器版 |
+|---|---|---|
+| x86_64 · Intel / AMD | [命令行 + 界面](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-0.2.0-linux-x86_64.tar.gz) | [Core](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-Core-0.2.0-linux-x86_64.tar.gz) |
+| aarch64 · ARM64 | [命令行 + 界面](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-0.2.0-linux-aarch64.tar.gz) | [Core](https://github.com/glin93/HubRelay/releases/download/v0.2.0/HubRelay-Core-0.2.0-linux-aarch64.tar.gz) |
+
+**Linux** · 两种架构均在原生 Ubuntu 22.04、glibc 2.35 上实测。程序已内置 Python 和官方 SDK。在空目录里执行以下命令，自动选择当前 CPU 架构并校验便携版。
+
+```sh
+arch=$(uname -m)
+base=https://github.com/glin93/HubRelay/releases/download/v0.2.0
+pkg=HubRelay-0.2.0-linux-$arch
+curl -fLO "$base/$pkg.tar.gz" && curl -fLO "$base/SHA256SUMS-linux" &&
+  grep -F "  $pkg.tar.gz" SHA256SUMS-linux | sha256sum -c - &&
+  tar -xzf "$pkg.tar.gz" && "./$pkg/hubrelay" --version
+```
+
+桌面用户执行 `"./$pkg/hubrelay" ui --open`。服务器可直接下载 Core，解压后在目录中执行 `./hubrelay-core core --events`。[Linux 安装、SSH 访问与兼容性](docs/LINUX.md)。
+
 **Apple Silicon Mac** 用户可下载 [图形界面便携版](https://github.com/glin93/HubRelay/releases/tag/v0.2.0)。包内含 Python、HF 和魔搭官方 SDK。对照发布页的 SHA-256 验证 ZIP 后，解压并保留 `_internal`，运行 `./hubrelay ui --open`。当前为 ad hoc 签名的预览构建，未经 Apple 公证。
 
 **从源码安装**，推荐使用 Python 3.12。
